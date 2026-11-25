@@ -7,6 +7,8 @@ description: >-
 
 # MiMo Audio Skill
 
+> **Credentials**: store `MIMO_API_KEY` in `~/.agents/skills/mimo-audio-skill/.env` (auto-loaded by scripts; never print or echo the key).
+
 Use this Skill when the user wants to turn lecture notes, novel excerpts, podcast scripts, marketing copy, Markdown, HTML, or segmented narration text into MiMo audio. The core capability is MiMo TTS. Voice profiles, ASR, subtitles, HTML player, audio merge, duration stats, and ZIP packaging are optional add-ons.
 
 ## Progressive disclosure rule
@@ -154,8 +156,9 @@ The pipeline leaves several internal state files that most users do not need aft
 
 Set the env var to auto-clean these after success:
 
-```bash
-export MIMO_AUDIO_CLEAN_INTERMEDIATES=1
+```powershell
+$env:MIMO_AUDIO_CLEAN_INTERMEDIATES="1"   # Windows PowerShell
+# or POSIX: export MIMO_AUDIO_CLEAN_INTERMEDIATES=1
 ```
 
 When enabled, the pipeline deletes only the items above. It preserves all final deliverables: `audio/*.wav`, `audio_manifest.json`, `full_course.wav`, `player.html`, `subtitles/*.srt`, `subtitles/*.vtt`, `asr/*.txt`, `<stem>_with_audio.html`, and `*.zip`. Failed runs are never cleaned (so you can debug). To make this permanent on Windows, set it as a user environment variable.

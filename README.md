@@ -51,8 +51,17 @@ Files **not** in version control (see `.gitignore`): `.env` (API keys), `profile
 
 ### Quick start
 
+Store `MIMO_API_KEY` in `~/.agents/skills/mimo-audio-skill/.env` (gitignored, auto-loaded by scripts), or set it in your session environment:
+
+```powershell
+# Windows PowerShell
+$env:MIMO_API_KEY="your_sk_key"
+```
 ```bash
+# POSIX / Git Bash
 export MIMO_API_KEY="your_sk_key"        # never commit this
+```
+```bash
 python scripts/voice_profiles.py list    # list built-in + personal voice profiles
 
 python scripts/mimo_tts_batch.py \
@@ -151,16 +160,21 @@ mimo-audio-skill/
 
 #### 1. 配置 API Key
 
-通过环境变量注入，不要写进任何文件（`.env` 已被 gitignore）：
+推荐写入 `~/.agents/skills/mimo-audio-skill/.env`（已 gitignore，脚本自动加载）：
 
-```bash
-export MIMO_API_KEY="你的_sk_key"
+```env
+MIMO_API_KEY=你的_sk_key
 ```
 
-PowerShell：
+或临时通过当前终端环境变量覆盖（进程环境变量优先）：
 
 ```powershell
+# Windows PowerShell
 $env:MIMO_API_KEY="你的_sk_key"
+```
+```bash
+# POSIX / Git Bash
+export MIMO_API_KEY="你的_sk_key"
 ```
 
 #### 2. 查看可用音色模板
