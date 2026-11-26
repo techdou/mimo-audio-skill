@@ -1,6 +1,7 @@
 # ===== 密钥与敏感信息：绝不提交 =====
 .env
 .env.*
+*.env
 *.pem
 *.key
 *.p12
@@ -8,6 +9,9 @@
 id_rsa*
 secrets/
 input/private/
+*secret*.json
+*token*.json
+*cookies*.json
 
 # ===== 个人数据与本地路径：不纳入版本控制 =====
 /profiles/
@@ -65,6 +69,7 @@ _htpasswd
 .cursor/
 .gemini/
 .zcode/
+.pi/
 .windsurf/
 .trae/
 .roo/
@@ -119,3 +124,8 @@ desktop.ini
 *-private.md
 NOTES.md
 PLAN*.md
+devlog/
+*.bak
+*.bak-*
+archive/
+state/

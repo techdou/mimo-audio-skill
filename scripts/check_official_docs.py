@@ -312,8 +312,10 @@ def run_check(
     force_refresh = bool(getattr(args, "force_refresh", False))
 
     doc_issues, extracted = check_docs(known_rules, cache, ttl, force_refresh)
+    if getattr(args, "no_models", False):
+        return doc_issues, extracted, []
 
-    # API layer — only if we have a key and docs check didn't hard-fail.
+    # API layer is optional; never resolve credentials in doc-only mode.
     api_key = api_key_override or resolve_api_key(args, config)
     base_url = base_url_override or resolve_base_url(args, config)
     auth_mode = str(config.get("auth_mode", "api-key"))
@@ -324,8 +326,8 @@ def run_check(
 
 def has_blocking_issue(issues: List[Dict[str, str]], fail_on: str = WARNING) -> bool:
     """True if any issue is at or above the fail_on severity."""
-    threshold = _SEVERITY_ORDER.get(fail_on, _SEVERITY_ORDER[WARNING])
-    return any(_SEVERITY_ORDER.get(i["severity"], 9) <= threshold for i in issues)
+    threshold = _SEVERITY_ORDER.get(fail_on.upper(), _SEVERITY_ORDER[WARNING])
+    return any(_SEVERITY_ORDER.get(i["severity"].upper(), 9) <= threshold for i in issues)
 
 
 # ---------------------------------------------------------------------------
@@ -351,34 +353,15 @@ def main() -> int:
     args = build_arg_parser().parse_args()
     config_path = Path(args.config)
     config = load_json_file(config_path) if config_path.exists() else {}
-    if args.known_rules:
-        config["known_rules_path"] = args.known_rules
-    if args.base_url:
-        config["_cli_base_url"] = args.base_url
-    # Resolve api_key/base_url via the shared helpers.
-    class _Args:
-        pass
-    _a = _Args()
-    _a.api_key = args.api_key
-    _a.base_url = args.base_url
-    _a.force_refresh = args.force_refresh
-
     rules_path = Path(args.known_rules) if args.known_rules else DEFAULT_KNOWN_RULES
-    issues, extracted, remote_models = run_check(config, _a, known_rules_path=rules_path)
-
-    if args.no_models:
-        issues = [i for i in issues if i["section"] != "models"]
-        remote_models = []
+    issues, extracted, remote_models = run_check(config, args, known_rules_path=rules_path)
 
     if args.format == "json":
         print(format_json(issues, extracted, remote_models))
     else:
         print(format_text(issues, extracted, remote_models))
 
-    fail_on = "warning" if args.fail_on == "warning" else ("critical" if args.fail_on == "critical" else "info")
-    if has_blocking_issue(issues, fail_on):
-        return 1
-    return 0
+    return 1 if has_blocking_issue(issues, args.fail_on) else 0
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ description: >-
 
 # MiMo Audio Skill
 
-> **Credentials**: store `MIMO_API_KEY` in `~/.agents/skills/mimo-audio-skill/.env` (auto-loaded by scripts; never print or echo the key).
+> **Credentials**: store `MIMO_API_KEY` (and optional `MIMO_BASE_URL`) in `~/.agents/skills/mimo-audio-skill/.env`. API scripts load it with `python-dotenv` without overriding shell variables. If the loader is missing, set the variables in the shell. `check_official_docs.py --no-models` does not load credentials. Never print or echo the key.
 
 Use this Skill when the user wants to turn lecture notes, novel excerpts, podcast scripts, marketing copy, Markdown, HTML, or segmented narration text into MiMo audio. The core capability is MiMo TTS. Voice profiles, ASR, subtitles, HTML player, audio merge, duration stats, and ZIP packaging are optional add-ons.
 

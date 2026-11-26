@@ -16,7 +16,7 @@
 - Generic text intake: auto-clean and segment `.md/.txt/.html/.docx`, with `--text-kind` shortcuts for lecture/novel/podcast/marketing.
 - Post-TTS interactive ask: after synthesis, the agent asks whether to merge segments, generate an HTML player, measure durations, or create subtitles.
 - Optional add-ons: ASR QA, SRT/VTT subtitles, HTML review player, WAV merge, duration stats, ZIP packaging.
-- Official-doc self check before synthesis (models vs `/v1/models`).
+- Official-doc self check before synthesis (models vs `/v1/models`). Use `--no-models` for a docs-only check without loading API credentials.
 
 ### Directory structure
 
@@ -51,7 +51,7 @@ Files **not** in version control (see `.gitignore`): `.env` (API keys), `profile
 
 ### Quick start
 
-Store `MIMO_API_KEY` in `~/.agents/skills/mimo-audio-skill/.env` (gitignored, auto-loaded by scripts), or set it in your session environment:
+Store `MIMO_API_KEY` in `~/.agents/skills/mimo-audio-skill/.env` (gitignored, loaded via `python-dotenv` without overriding shell variables), or set it in your session environment:
 
 ```powershell
 # Windows PowerShell
@@ -117,7 +117,7 @@ Select what you need; the agent calls the corresponding scripts immediately.
 - 通用文本处理：`.md/.txt/.html/.docx` 自动清理并分段，支持 `--text-kind` 场景快捷选择（lecture / novel / podcast / marketing）。
 - TTS 后交互式问询：合成完成后，agent 自动问你要不要合并长音频、生成播放页、测时长、做字幕。
 - 可选增强：ASR 质检、SRT/VTT 字幕、HTML 播放页、音频合并、时长统计、ZIP 打包。
-- 官方文档自检：合成前对照 MiMo 官方文档与 `/v1/models` 校验模型是否可用。
+- 官方文档自检：合成前对照 MiMo 官方文档与 `/v1/models` 校验模型是否可用；`--no-models` 只查文档，不加载 API 凭证。
 
 ### 目录结构
 
@@ -160,7 +160,7 @@ mimo-audio-skill/
 
 #### 1. 配置 API Key
 
-推荐写入 `~/.agents/skills/mimo-audio-skill/.env`（已 gitignore，脚本自动加载）：
+推荐写入 `~/.agents/skills/mimo-audio-skill/.env`（已忽略，脚本通过 `python-dotenv` 加载）：
 
 ```env
 MIMO_API_KEY=你的_sk_key
